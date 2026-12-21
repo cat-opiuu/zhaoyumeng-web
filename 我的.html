@@ -7,6 +7,7 @@
   <meta name="description" content="原生 HTML、CSS 与 JavaScript 实现的移动音乐首页。">
   <title>音乐 · 为你推荐</title>
   <link rel="stylesheet" href="./css/music-home.css">
+  <script src="./font_1/iconfont.js"></script>
   <script src="./js/app.js" defer></script>
 </head>
 <body>
@@ -79,7 +80,7 @@
       <span class="zhao-player-progress" id="zhao-player-progress" aria-hidden="true"></span>
     </aside>
     <nav class="zhao-bottom-nav" id="zhao-bottom-nav" aria-label="底部导航">
-      <button class="zhao-bottom-tab zhao-is-active" type="button" data-destination="首页" aria-current="page"><span aria-hidden="true">⌂</span><small>首页</small></button><button class="zhao-bottom-tab" type="button" data-destination="直播"><span aria-hidden="true">◉</span><small>直播</small></button><button class="zhao-bottom-tab" type="button" data-destination="会员专区"><span aria-hidden="true">♢</span><small>会员专区</small></button><button class="zhao-bottom-tab" type="button" data-destination="福利"><span aria-hidden="true">✳</span><small>福利</small></button><button class="zhao-bottom-tab" type="button" data-destination="我的"><span aria-hidden="true">○</span><small>我的</small></button>
+      <button class="zhao-bottom-tab" type="button" data-destination="首页"><span aria-hidden="true"><svg><use href="#icon-fanzhizuiqian"></use></svg></span><small>首页</small></button><button class="zhao-bottom-tab" type="button" data-destination="直播"><span aria-hidden="true"><svg><use href="#icon-guankanzhibo"></use></svg></span><small>直播</small></button><button class="zhao-bottom-tab" type="button" data-destination="会员专区"><span aria-hidden="true"><svg><use href="#icon-vip1"></use></svg></span><i class="zym_vip_badge" aria-hidden="true">免费领权益</i><small>会员专区</small></button><button class="zhao-bottom-tab" type="button" data-destination="福利"><span aria-hidden="true"><svg><use href="#icon-fuli"></use></svg></span><small>福利</small></button><button class="zhao-bottom-tab zhao-is-active" type="button" data-destination="我的" aria-current="page"><span aria-hidden="true"><svg><use href="#icon-wode3-copy"></use></svg></span><small>我的</small></button>
     </nav>
   </main>
   <div class="zhao-toast" id="zhao-toast" role="status" aria-live="polite"></div>

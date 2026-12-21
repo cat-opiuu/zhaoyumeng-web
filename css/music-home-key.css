@@ -1,0 +1,79 @@
+/* 音乐首页 · 关键代码（精简版）*/
+
+/* 设计变量（暖米色 + 珊瑚色）*/
+:root {
+  --zhao-ink:#29241f; --zhao-muted:#928981; --zhao-paper:#fffaf5;
+  --zhao-coral:#ed5d58; --zhao-line:#eee8e2;
+  font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--zhao-ink); background:var(--zhao-paper);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fff}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+
+/* 居中容器 · 520px · 底部留出播放器+导航空间 */
+.zhao-app-shell{width:min(100%,520px);min-height:100vh;margin:0 auto;padding-bottom:142px;overflow:hidden;background:#fff}
+@media(min-width:760px){
+  body{padding:18px 0;background:#f5f1ec}
+  .zhao-app-shell{min-height:calc(100vh - 36px);border:1px solid #eee8e2;border-radius:10px}
+}
+
+/* 头部：可横滚导航 + 可展开搜索 */
+.zhao-header{padding:max(7px,env(safe-area-inset-top)) 20px 10px;background:#fffaf5}
+.zhao-header-line{display:flex;height:40px;align-items:center;gap:16px}
+.zhao-top-nav{display:flex;min-width:0;flex:1;align-items:center;justify-content:space-between;gap:13px;overflow-x:auto;scrollbar-width:none}
+.zhao-top-tab.zhao-is-active{color:var(--zhao-ink);font-weight:750}
+.zhao-top-tab.zhao-is-active::after{position:absolute;right:4px;bottom:0;left:4px;height:2px;border-radius:2px;background:#3575ce;content:""}
+.zhao-search{position:relative;display:flex;width:31px;height:32px;flex:0 0 31px;align-items:center;padding:0 4px;overflow:hidden;transition:width .2s,background .2s}
+.zhao-search.zhao-is-open,.zhao-search:focus-within{position:absolute;z-index:4;right:20px;left:20px;width:auto;padding:0 9px;border:1px solid #f0e9e2;background:#fffdfa}
+.zhao-search input{width:0;flex:1;border:0;outline:0;background:transparent;opacity:0}
+.zhao-search.zhao-is-open input,.zhao-search:focus-within input{width:100%;opacity:1}
+
+/* 会员卡：暖色渐变 + 条纹光晕 + 头像 */
+.zhao-member-card{position:relative;padding:10px 14px 9px;overflow:hidden;border-radius:8px;background:linear-gradient(112deg,#f5d3a9,#fae8ce 48%,#f9f3e7)}
+.zhao-member-card::after{position:absolute;top:78px;right:-25px;width:180px;height:95px;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.25) 7px 8px);content:"";pointer-events:none}
+.zhao-avatar{display:grid;width:47px;height:47px;place-items:center;border:2px solid #ffffffdd;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6d2b6,#74634b 68%,#332d28);color:#fff5de}
+
+/* Hero 轮播：横向网格 + 图片渐变遮罩 + 主题切换 */
+.zhao-carousel-track{display:grid;grid-auto-columns:100%;grid-auto-flow:column;gap:10px;overflow:hidden;border-radius:7px}
+.zhao-hero-card{position:relative;display:flex;min-height:124px;align-items:flex-end;padding:12px 14px;overflow:hidden;isolation:isolate;background-color:#bc7d5d;background-size:cover;color:#fff}
+.zhao-hero-card::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(35,32,30,.58),rgba(35,32,30,.02));content:""}
+.zhao-hero-card[data-theme="coast"]::before{background:linear-gradient(90deg,rgba(19,54,61,.60),rgba(19,54,61,.03))}
+.zhao-hero-card[data-theme="night"]::before{background:linear-gradient(90deg,rgba(36,33,63,.66),rgba(36,33,63,.03))}
+.zhao-hero-title{margin:0;color:#fff;font-size:20px;font-weight:800;line-height:1.3;white-space:pre-line}
+.zhao-carousel-dot{width:5px;height:5px;border:0;border-radius:5px;background:#ffffff99}
+.zhao-carousel-dot.zhao-is-active{width:14px;background:#fff}
+
+/* 快捷入口 · 四宫格 */
+.zhao-shortcuts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.zhao-shortcut-icon{display:grid;width:30px;height:30px;place-items:center;color:#4088dd;font-size:22px}
+
+/* 最近播放 · 横向滚动 */
+.zhao-recent-strip{display:grid;grid-auto-columns:116px;grid-auto-flow:column;gap:8px;margin:9px -20px 0;padding:0 20px 2px;overflow-x:auto;scrollbar-width:none}
+.zhao-recent-art{height:80px;overflow:hidden;border-radius:5px;background:#e8e0d8}
+.zhao-recent-art img{width:100%;height:100%;object-fit:cover}
+
+/* 歌曲列表 · 四栏网格 */
+.zhao-song-row{display:grid;grid-template-columns:42px minmax(0,1fr) 34px 27px;align-items:center;gap:9px;min-height:57px;animation:zhao-rise-in .3s ease both}
+.zhao-song-cover{width:42px;height:42px;border-radius:5px;object-fit:cover}
+.zhao-song-title,.zhao-song-detail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zhao-like-button.zhao-is-liked,.zhao-player-heart.zhao-is-liked{color:var(--zhao-coral)}
+
+/* 播放器条 · 毛玻璃固定底栏 */
+.zhao-player-bar{position:fixed;z-index:5;right:0;bottom:calc(58px + env(safe-area-inset-bottom));left:0;display:flex;width:min(100%,520px);min-height:57px;align-items:center;gap:9px;margin:0 auto;padding:7px 17px;border-top:1px solid #e9e5e1;background:#fffffff5;backdrop-filter:blur(12px)}
+.zhao-play-button{display:grid;width:33px;height:33px;place-items:center;border:0;border-radius:50%;background:#262522;color:#fff}
+.zhao-player-progress{position:absolute;right:0;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#4388df 27%,#eee9e4 27%)}
+
+/* 底部导航 */
+.zhao-bottom-nav{position:fixed;z-index:6;right:0;bottom:0;left:0;display:flex;width:min(100%,520px);height:calc(58px + env(safe-area-inset-bottom));justify-content:space-around;margin:0 auto;padding:5px 8px max(5px,env(safe-area-inset-bottom));border-top:1px solid #f0ece8;background:#fff}
+.zhao-bottom-tab{display:flex;min-width:45px;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#918982}
+.zhao-bottom-tab.zhao-is-active{color:#347bd5}
+
+/* Toast */
+.zhao-toast{position:fixed;z-index:10;right:50%;bottom:calc(128px + env(safe-area-inset-bottom));padding:9px 14px;border-radius:5px;background:#292521ef;color:#fff;font-size:11px;opacity:0;pointer-events:none;transform:translate(50%,8px);transition:opacity .2s,transform .2s}
+.zhao-toast.zhao-is-visible{opacity:1;transform:translate(50%,0)}
+
+/* 关键动画 */
+@keyframes zhao-shimmer{to{background-position:-200% 0}}
+@keyframes zhao-rise-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}

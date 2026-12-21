@@ -58,7 +58,7 @@ async function zym_proxyImg(zym_req, zym_res, zym_query) {
 // 功能：创建 HTTP 服务器——/api/poems 返回 db.json 数据，其余路径按静态文件托管
 var zym_server = zym_http.createServer(function (zym_req, zym_res) {
   var zym_parsed = new URL(zym_req.url, "http://localhost");
-  var zym_url = decodeURIComponent(zym_parsed.pathname);
+  var zym_url = decodeURIComponent(zym_parsed.pathname).replace(/\s+/g, "");   // 移除全部空白：容错手输/粘贴地址时误带的空格（trim 去不掉路径中间的空格）
 
   // 数据接口：读取同文件夹下的 db.json 原样返回
   if (zym_url === "/api/poems") {

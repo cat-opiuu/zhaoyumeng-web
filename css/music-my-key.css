@@ -1,0 +1,72 @@
+/* 音乐「我的」页 · 关键代码（精简版）*/
+
+/* 设计变量（蓝白 + 珊瑚色）*/
+:root {
+  --zhao-ink:#171719; --zhao-muted:#8f9197; --zhao-blue:#367edb; --zhao-coral:#ed6068;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--zhao-ink); background:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fff}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+
+/* 居中容器 · 590px · 底部留出播放器+导航空间 */
+.zhao-app-shell{width:min(100%,590px);min-height:100vh;margin:0 auto;padding-bottom:142px;overflow:hidden;background:#fff}
+
+/* 状态栏 · 灵动岛 */
+.zhao-statusbar{position:relative;display:flex;height:78px;align-items:flex-start;justify-content:space-between;padding:31px 25px 0;background:linear-gradient(110deg,#edf3ff,#dce9ff 72%,#e6edff);font-size:15px;font-weight:750}
+.zhao-island{position:absolute;top:14px;left:50%;display:grid;width:180px;height:36px;place-items:center;border-radius:22px;background:#050505;transform:translateX(-50%)}
+
+/* 头部：横滚导航 + 搜索框 */
+.zhao-header{display:flex;height:59px;align-items:center;gap:12px;padding:0 20px 0 23px;background:linear-gradient(110deg,#edf3ff,#e1ebff)}
+.zhao-top-nav{display:flex;min-width:0;flex:1;align-items:center;justify-content:space-between;gap:17px;overflow-x:auto;scrollbar-width:none}
+.zhao-top-tab.zhao-is-active{font-size:20px;font-weight:800}
+.zhao-top-tab.zhao-is-active::after{position:absolute;right:6px;bottom:1px;left:6px;height:3px;border-radius:3px;background:var(--zhao-blue);content:""}
+.zhao-search{display:flex;height:43px;min-width:0;flex:1;align-items:center;gap:9px;padding:0 11px;border-radius:6px;background:#fff}
+.zhao-search input{width:100%;min-width:0;border:0;outline:0;font-size:13px}
+
+/* 会员条：头像 + VIP/等级徽章 */
+.zhao-member-strip{display:flex;height:57px;align-items:center;gap:7px}
+.zhao-avatar{display:grid;width:29px;height:29px;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ead6bd,#54483a);color:#fff}
+.zhao-vip-badge{padding:3px 8px;border-radius:12px;background:linear-gradient(100deg,#f3c477,#fff0bf);color:#93631d;font-size:10px;font-style:italic;font-weight:800}
+
+/* 特色卡片 · scroll-snap 横滚 + 主题色 */
+.zhao-feature-track{display:grid;grid-auto-columns:200px;grid-auto-flow:column;gap:12px;padding:0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.zhao-feature-card{position:relative;display:flex;height:238px;flex-direction:column;padding:12px;overflow:hidden;border-radius:6px;background:#d9cfb5;scroll-snap-align:start}
+.zhao-feature-card[data-theme="coast"]{background:#76a3ef}
+.zhao-feature-card[data-theme="night"]{background:#edaa75}
+.zhao-feature-title{margin:0;color:#fff;font-size:20px;font-weight:800;text-shadow:0 1px 2px #594b3c33}
+.zhao-feature-art{position:absolute;right:-8px;bottom:0;width:145px;height:143px;object-fit:cover;border-radius:5px}
+.zhao-carousel-dot{width:5px;height:5px;border:0;border-radius:5px;background:#dddfe4}
+.zhao-carousel-dot.zhao-is-active{width:14px;background:var(--zhao-blue)}
+
+/* 歌曲列表 · 三栏网格 */
+.zhao-song-row{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) 34px;align-items:center;gap:11px;min-height:64px;animation:zhao-rise-in .3s ease both}
+.zhao-song-cover{width:60px;height:60px;border-radius:5px;object-fit:cover;background:#eee}
+.zhao-song-title,.zhao-song-detail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zhao-like-button.zhao-is-liked{color:var(--zhao-coral)}
+
+/* 发现 · 横向滚动 */
+.zhao-discover-strip{display:grid;grid-auto-columns:110px;grid-auto-flow:column;gap:9px;overflow-x:auto;scrollbar-width:none}
+.zhao-discover-strip img{width:110px;height:76px;border-radius:5px;object-fit:cover}
+
+/* 播放器条 · 毛玻璃固定底栏 */
+.zhao-player-bar{position:fixed;z-index:5;right:0;bottom:calc(64px + env(safe-area-inset-bottom));left:0;display:flex;width:min(100%,590px);min-height:67px;align-items:center;gap:11px;margin:0 auto;padding:8px 18px 8px 24px;background:#eaf0faF2;box-shadow:0 -3px 14px #1b26330b;backdrop-filter:blur(10px)}
+.zhao-player-cover{width:48px;height:48px;flex:0 0 auto;border-radius:4px;object-fit:cover}
+.zhao-play-button,.zhao-queue-button{display:grid;width:32px;height:34px;place-items:center;border:0;background:transparent;color:#111;font-size:23px}
+.zhao-player-progress{position:absolute;right:0;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#4a83d4 27%,#dbe2ed 27%)}
+
+/* 底部导航 · VIP 标签 */
+.zhao-bottom-nav{position:fixed;z-index:6;right:0;bottom:0;left:0;display:flex;width:min(100%,590px);height:calc(64px + env(safe-area-inset-bottom));align-items:center;justify-content:space-around;margin:0 auto;padding:5px 8px max(5px,env(safe-area-inset-bottom));border-top:1px solid #f1f1f2;background:#fff}
+.zhao-bottom-tab{position:relative;display:flex;min-width:48px;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6d6e72}
+.zhao-bottom-tab.zhao-is-active{color:#337edc}
+.zhao-vip-tab i{position:absolute;top:-3px;left:50%;padding:2px 5px;border-radius:8px;background:#ef6780;color:white;font-size:8px;font-style:normal}
+
+/* Toast */
+.zhao-toast{position:fixed;z-index:10;right:50%;bottom:calc(137px + env(safe-area-inset-bottom));padding:9px 14px;border-radius:5px;background:#242426eF;color:white;font-size:11px;opacity:0;pointer-events:none;transform:translate(50%,8px);transition:opacity .2s,transform .2s}
+.zhao-toast.zhao-is-visible{opacity:1;transform:translate(50%,0)}
+
+/* 关键动画 */
+@keyframes zhao-shimmer{to{background-position:-200% 0}}
+@keyframes zhao-rise-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}

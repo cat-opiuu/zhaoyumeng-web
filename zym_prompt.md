@@ -209,3 +209,24 @@
 时间：2026-11-18 00:00:00
 模型：GLM-5.3-Flash
 提示词：还是把高级首页设计.html里面的 mobile-gesture.html、mobile-zoom.html、mobile-sensor.html 这三个整合为一个入口，点进入口后有这三个文件，这三个文件分别为任务二，任务三，任务四。
+
+---
+时间：2026-12-04 00:00:00
+模型：GLM-5.3-Flash
+提示词：把 d:/LLM-project/frontend/index.html 这个文件的入口加进 d:\cat-css\219赵予萌\webprojectzhaoyumeng\高级首页设计.html，这个文件是 D:\LLM-project 这里的，如有需要其他的东西自己提取
+
+---
+时间：2026-12-07 00:00:00
+模型：GLM-5.3-Flash
+提示词：根据下导航截图（首页K标/直播/会员专区带红色角标/福利钱袋/我的为选中蓝色态），重新编辑 d:\cat-css\我的.html 页面的底部导航
+
+---
+时间：2026-12-07 00:00:00
+模型：GLM-5.3-Flash
+提示词：d:\cat-css\font_1\iconfont.js 使用这里的图标，做出对应效果，把 d:\cat-css\我的.html 底部导航改了（首页/直播/会员专区/福利/我的 对应 symbol：icon-fanzhizuiqian/icon-guankanzhibo/icon-vip1/icon-fuli/icon-wode3-copy）
+
+---
+时间：2026-12-16 2026-12-16 12:29:10
+模型：GLM-5.3-Flash
+提示词：把 219赵予萌/webprojectzhaoyumeng/高级首页设计.html 上传到 GitHub 仓库（zhaoyumeng-web，master 分支）
+

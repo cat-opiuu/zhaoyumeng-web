@@ -47,6 +47,16 @@ function zhaoShowToast(message) {
   }, 1900);
 }
 
+// 功能：底部导航五个页签的图标（引用 font_1/iconfont.js 注入的 symbol 精灵图：
+//       首页K标/观看直播/会员VIP/福利/我的，配合 <use href="#icon-xxx"> 渲染）
+const zym_bottomIcons = [
+  '<svg aria-hidden="true"><use href="#icon-fanzhizuiqian"></use></svg>',
+  '<svg aria-hidden="true"><use href="#icon-guankanzhibo"></use></svg>',
+  '<svg aria-hidden="true"><use href="#icon-vip1"></use></svg>',
+  '<svg aria-hidden="true"><use href="#icon-fuli"></use></svg>',
+  '<svg aria-hidden="true"><use href="#icon-wode3-copy"></use></svg>'
+];
+
 function zhaoRenderNavigation(data) {
   zhaoElements.topNav.replaceChildren(...data.top.map((label) => {
     const button = document.createElement("button");
@@ -60,17 +70,25 @@ function zhaoRenderNavigation(data) {
 
   zhaoElements.bottomNav.replaceChildren(...data.bottom.map((label, index) => {
     const button = document.createElement("button");
-    const icons = ["⌂", "◉", "♢", "✳", "○"];
-    button.className = `zhao-bottom-tab${index === 0 ? " zhao-is-active" : ""}`;
+    // 选中态：按设计图固定在「我的」页签上
+    button.className = `zhao-bottom-tab${label === "我的" ? " zhao-is-active" : ""}`;
     button.type = "button";
     button.dataset.destination = label;
-    if (index === 0) button.setAttribute("aria-current", "page");
+    if (label === "我的") button.setAttribute("aria-current", "page");
     const icon = document.createElement("span");
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = icons[index] || "•";
+    icon.innerHTML = zym_bottomIcons[index] || "•";
     const caption = document.createElement("small");
     caption.textContent = label;
     button.append(icon, caption);
+    // 功能：会员专区页签上方挂红色「免费领权益」角标（对应设计图）
+    if (label === "会员专区") {
+      const badge = document.createElement("i");
+      badge.className = "zym_vip_badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = "免费领权益";
+      button.append(badge);
+    }
     return button;
   }));
 }
