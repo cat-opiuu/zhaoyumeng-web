@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>股票行情选项卡</title>
+<!--
+  作者：赵予萌
+  建立时间：2026-11-04 14:04:36
+  使用大模型：GLM-5.3-Flash
+  功能名称：股票行情选项卡（课堂测试6，1比1还原设计图）
+-->
+<link rel="stylesheet" href="css/stock-tab.css">
+</head>
+<body>
+  <div class="zym_box" id="zym_box">
+    <table class="zym_stock-table" id="zym_stock_table">
+      <thead>
+        <tr>
+          <th class="zym_tab" data-zym-tab="zym_shqiang">沪强</th>
+          <th class="zym_tab" data-zym-tab="zym_shdie">沪跌</th>
+          <th class="zym_tab zym_active" data-zym-tab="zym_shenzhang">深涨</th>
+          <th class="zym_tab" data-zym-tab="zym_shendie">深跌</th>
+        </tr>
+      </thead>
+      <tbody id="zym_stock_body"></tbody>
+    </table>
+  </div>
+
+  <script src="js/stock-tab.js"></script>
+</body>
+</html>

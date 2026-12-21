@@ -1,0 +1,51 @@
+/*
+  作者：赵予萌
+  建立时间：2026-11-04 14:04:36
+  使用大模型：GLM-5.3-Flash
+  功能名称：股票行情选项卡样式（1比1还原设计图）
+*/
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #ffffff;
+  color: #333;
+  padding: 40px 0;
+}
+
+/* 表格容器：宽度与设计图一致 */
+.zym_box { width: 262px; margin: 0 auto; }
+
+.zym_stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+}
+
+/* 表头四个页签：未点击=蓝色文字+灰色背景，点击后=黑色文字+白色背景 */
+.zym_tab {
+  border: 1px solid #d9d9d9;
+  padding: 8px 0;
+  text-align: center;
+  font-weight: normal;
+  color: #316ac5;
+  background: #d4d4d4;
+  cursor: pointer;
+  user-select: none;
+}
+.zym_tab.zym_active { background: #ffffff; color: #000000; }
+
+/* 数据行 */
+.zym_stock-table td {
+  border: 1px solid #e5e5e5;
+  padding: 6px 8px;
+}
+.zym_name { text-align: left; white-space: nowrap; }
+.zym_no { color: #999; margin-right: 4px; }
+.zym_num { text-align: center; }
+
+/* 涨红跌绿 */
+.zym_up { color: #e60012; }
+.zym_down { color: #0a9c46; }
