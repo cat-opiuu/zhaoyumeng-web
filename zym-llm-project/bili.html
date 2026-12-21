@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
+  说明：酷狗音乐 AI 小助手，移动端聊天界面，支持会话管理、Markdown 渲染与中断生成
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>酷狗音乐 AI 小助手</title>
+  <link rel="stylesheet" href="./css/zym_bili.css">
+</head>
+<body class="zym_bili_body">
+  <div class="zym_bili_phone">
+    <div class="zym_bili_app">
+      <header class="zym_bili_nav">
+        <a class="zym_bili_nav_back" href="./index.html" aria-label="返回首页">‹</a>
+        <div class="zym_bili_nav_main">
+          <span class="zym_bili_logo_mark" aria-hidden="true">酷</span>
+          <div class="zym_bili_nav_text">
+            <h1 class="zym_bili_title">酷狗音乐 AI 小助手</h1>
+            <p class="zym_bili_sub">
+              <span class="zym_bili_status_dot"></span>
+              在线 · 硅基流动 Qwen2.5 提供支持
+            </p>
+          </div>
+        </div>
+        <button type="button" class="zym_bili_menu_btn" id="zym_bili_menu" aria-label="打开会话列表">☰</button>
+      </header>
+
+      <main class="zym_bili_chat">
+        <div class="zym_bili_messages" id="zym_bili_messages"></div>
+
+        <div class="zym_bili_quick" id="zym_bili_quick">
+          <button type="button" class="zym_bili_chip" data-zym-question="推荐几首适合通勤路上听的歌，简单说明理由">推荐通勤歌单</button>
+          <button type="button" class="zym_bili_chip" data-zym-question="帮我的歌单起五个名字，主题是「深夜写作业」">起歌单名字</button>
+          <button type="button" class="zym_bili_chip" data-zym-question="弹幕里常说的「开口跪」是什么意思？">解释听歌梗</button>
+          <button type="button" class="zym_bili_chip" data-zym-question="酷狗会员有哪些权益？">会员权益</button>
+        </div>
+
+        <form class="zym_bili_form" id="zym_bili_form">
+          <textarea class="zym_bili_input" id="zym_bili_input" rows="1" maxlength="500" placeholder="和小酷聊聊歌曲、歌单或会员，Enter 发送"></textarea>
+          <button type="submit" class="zym_bili_send" id="zym_bili_send">发送</button>
+          <button type="button" class="zym_bili_stop" id="zym_bili_stop" hidden>停止</button>
+        </form>
+        <p class="zym_bili_tip" id="zym_bili_tip">回复由 AI 生成，仅用于课程作业演示</p>
+      </main>
+
+      <div class="zym_bili_mask" id="zym_bili_mask"></div>
+
+      <aside class="zym_bili_drawer" id="zym_bili_drawer">
+        <div class="zym_bili_drawer_head">
+          <span class="zym_bili_drawer_title">我的会话</span>
+          <button type="button" class="zym_bili_drawer_close" id="zym_bili_close" aria-label="关闭会话列表">×</button>
+        </div>
+
+        <button type="button" class="zym_bili_new" id="zym_bili_new">＋ 新会话</button>
+
+        <ul class="zym_bili_sessions" id="zym_bili_sessions"></ul>
+
+        <div class="zym_bili_drawer_foot">
+          <span class="zym_bili_model" id="zym_bili_model">模型加载中...</span>
+          <div class="zym_bili_api">
+            <a class="zym_bili_api_link" href="/api/bili/info" target="_blank" rel="noopener">GET /api/bili/info ↗</a>
+            <span class="zym_bili_api_link">POST /api/bili/chat/stream</span>
+          </div>
+          <button type="button" class="zym_bili_clear" id="zym_bili_clear">清空当前会话</button>
+          <p class="zym_bili_footer">赵予萌 · 24002120219 · 高级网页设计</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_bili.js"></script>
+</body>
+</html>

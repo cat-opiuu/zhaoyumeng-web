@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：AI 聊天页面，调用硅基流动大模型，流式逐字显示回复
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_service.css">
+</head>
+<body class="zym_service_body">
+  <main class="zym_service_wrap">
+    <a class="zym_service_back" href="./index.html">← 返回首页</a>
+
+    <header class="zym_service_head">
+      <div class="zym_service_avatar">AI</div>
+      <div class="zym_service_head_text">
+        <h1 class="zym_service_title">AI 聊天</h1>
+        <p class="zym_service_sub">
+          <span class="zym_service_dot"></span>
+          在线 · 硅基流动大模型提供支持
+        </p>
+      </div>
+      <span class="zym_service_model" id="zym_chat_model">模型加载中...</span>
+    </header>
+
+    <section class="zym_service_panel">
+      <div class="zym_service_api">
+        <span class="zym_service_api_label">对话接口</span>
+        <a class="zym_service_api_link" href="/api/chat/info" target="_blank" rel="noopener">POST /api/ai/chat/stream ↗</a>
+        <button type="button" class="zym_service_chip" id="zym_chat_clear">清空对话</button>
+      </div>
+
+      <div class="zym_service_messages" id="zym_chat_messages">
+        <div class="zym_service_msg zym_service_msg_bot">
+          <div class="zym_service_bubble">
+            你好，我是 AI 助手。问我任何问题都可以，比如让它写一段代码、解释一个概念。
+          </div>
+        </div>
+      </div>
+
+      <div class="zym_service_quick" id="zym_chat_quick">
+        <button type="button" class="zym_service_chip" data-zym-question="用一句话介绍你自己">介绍一下你自己</button>
+        <button type="button" class="zym_service_chip" data-zym-question="用 JavaScript 写一个防抖函数，并说明用法">写一个防抖函数</button>
+        <button type="button" class="zym_service_chip" data-zym-question="用一句话解释什么是 RESTful API">解释 RESTful API</button>
+      </div>
+
+      <form class="zym_service_form" id="zym_chat_form">
+        <textarea class="zym_service_input" id="zym_chat_input" rows="1" maxlength="500" placeholder="输入你的问题，按 Enter 发送"></textarea>
+        <button type="submit" class="zym_service_send" id="zym_chat_send">发送</button>
+      </form>
+      <p class="zym_service_tip" id="zym_chat_tip">回复由 AI 生成，仅用于课程作业演示</p>
+    </section>
+
+    <footer class="zym_service_footer">赵予萌 · 24002120219 · 高级网页设计</footer>
+  </main>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_chat.js"></script>
+</body>
+</html>

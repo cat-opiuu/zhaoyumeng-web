@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：项目首页，展示学生信息与所有已完成页面的导航入口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高级网页设计 · 赵予萌</title>
+  <link rel="stylesheet" href="./css/zym_main.css">
+</head>
+<body>
+  <canvas id="zym_canvas" class="zym_canvas"></canvas>
+
+  <div class="zym_page">
+    <header class="zym_header">
+      <span class="zym_badge">课程作业 · 自选</span>
+      <h1 class="zym_title">高级网页设计</h1>
+      <p class="zym_subtitle">A Collection of Pages Powered by Native HTML / CSS / JavaScript</p>
+      <div class="zym_meta">
+        <span class="zym_meta_item">姓名：赵予萌</span>
+        <span class="zym_meta_item">学号：24002120219</span>
+        <span class="zym_meta_item">项目类别：自选</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="zym_section">
+        <div class="zym_section_head">
+          <h2 class="zym_section_title">页面导航</h2>
+          <span class="zym_section_hint">共 <span id="zym_page_count">6</span> 个页面</span>
+        </div>
+
+        <ul class="zym_nav_list" id="zym_nav_list">
+          <li>
+            <a class="zym_nav_card" href="./index.html">
+              <span class="zym_nav_index">01</span>
+              <span class="zym_nav_name">首页</span>
+              <span class="zym_nav_desc">项目入口页，汇总全部已完成页面，含 canvas 粒子背景动画。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./database.html">
+              <span class="zym_nav_index">02</span>
+              <span class="zym_nav_name">数据库连接</span>
+              <span class="zym_nav_desc">输入 MySQL 用户名与密码，实时验证数据库服务连通性并返回版本信息。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./news.html">
+              <span class="zym_nav_index">03</span>
+              <span class="zym_nav_name">科技新闻</span>
+              <span class="zym_nav_desc">新闻数据存放于 MySQL 表 zym_news，页面通过 /api/news 接口拉取并渲染列表。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./gallery.html">
+              <span class="zym_nav_index">04</span>
+              <span class="zym_nav_name">图文列表</span>
+              <span class="zym_nav_desc">图片与文字数据存放于 MySQL 表 zym_gallery，页面通过 /api/gallery 接口渲染卡片。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./service.html">
+              <span class="zym_nav_index">05</span>
+              <span class="zym_nav_name">在线客服</span>
+              <span class="zym_nav_desc">中华美食街在线客服，接入七牛云大模型，仅答营业时间、招牌菜、配送范围，其余问题引导留言。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./chat.html">
+              <span class="zym_nav_index">06</span>
+              <span class="zym_nav_name">AI 聊天</span>
+              <span class="zym_nav_desc">通用 AI 助手，通过 /api/ai/chat/stream 调用硅基流动 Qwen 模型，流式逐字输出。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./kb.html">
+              <span class="zym_nav_index">07</span>
+              <span class="zym_nav_name">知识库问答</span>
+              <span class="zym_nav_desc">上传 txt / pdf / docx / pptx 等文件自动解析入库，通过 /api/kb/ask 基于 RAG 检索作答。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./vision.html">
+              <span class="zym_nav_index">08</span>
+              <span class="zym_nav_name">图像识别</span>
+              <span class="zym_nav_desc">上传图片后调用 /api/vision/describe，由视觉模型自动生成中文内容描述。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./asr.html">
+              <span class="zym_nav_index">09</span>
+              <span class="zym_nav_name">语音识别</span>
+              <span class="zym_nav_desc">上传音频或麦克风录音，通过 /api/asr/transcribe 调用七牛云 ASR 模型转写文字。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./llm.html">
+              <span class="zym_nav_index">10</span>
+              <span class="zym_nav_name">LLM 实践测试展示</span>
+              <span class="zym_nav_desc">按顺序汇总 AI 聊天、知识库问答、图像识别、语音识别与在线客服五项实践的真实测试截图。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./bili.html">
+              <span class="zym_nav_index">11</span>
+              <span class="zym_nav_name">酷狗音乐 AI 小助手</span>
+              <span class="zym_nav_desc">酷狗音乐风格的移动端 AI 聊天应用，可聊歌曲推荐、歌单起名、听歌热梗与会员权益，回复流式输出。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="zym_nav_card" href="./bili-kb.html">
+              <span class="zym_nav_index">12</span>
+              <span class="zym_nav_name">酷狗音乐知识库</span>
+              <span class="zym_nav_desc">酷狗音乐主题知识库，上传 doc / docx / ppt / pptx 等文件自动解析入库，基于 RAG 检索回答会员权益、音质音效与歌单规范等问题。</span>
+              <span class="zym_nav_arrow">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="zym_footer">
+      赵予萌 · 24002120219 · 高级网页设计课程作业 · 技术栈：原生前端 + Node.js / Express
+    </footer>
+  </div>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_index.js"></script>
+</body>
+</html>

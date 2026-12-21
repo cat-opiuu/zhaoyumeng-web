@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：LLM 实践完成测试展示页，按顺序展示 AI 聊天、知识库问答、图像识别、语音识别与在线客服的测试截图
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 实践 · 测试展示 | 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_llm.css">
+</head>
+<body class="zym_llm_body">
+  <main class="zym_llm_wrap">
+    <a class="zym_llm_back" href="./index.html">← 返回首页</a>
+
+    <header class="zym_llm_head">
+      <p class="zym_llm_eyebrow">LLM PRACTICE · TEST REPORT</p>
+      <h1 class="zym_llm_title">LLM 实践完成测试展示</h1>
+      <p class="zym_llm_intro">
+        本页按完成顺序汇总五项大模型实践功能的实际测试截图：通用 AI 聊天、知识库问答（RAG）、
+        图像识别、语音识别与在线客服。每张截图均来自本项目在 http://localhost:8219 下的真实运行结果。
+      </p>
+      <div class="zym_llm_meta">
+        <span class="zym_llm_meta_item">赵予萌 · 24002120219</span>
+        <span class="zym_llm_meta_item">高级网页设计 · 自选</span>
+        <span class="zym_llm_meta_item">Node.js + Express + MySQL</span>
+      </div>
+    </header>
+
+    <nav class="zym_llm_toc" aria-label="页内导航">
+      <a href="#zym_llm_sec_01">01 AI 聊天</a>
+      <a href="#zym_llm_sec_02">02 知识库问答</a>
+      <a href="#zym_llm_sec_03">03 图像识别</a>
+      <a href="#zym_llm_sec_04">04 语音识别</a>
+      <a href="#zym_llm_sec_05">05 在线客服</a>
+    </nav>
+
+    <section class="zym_llm_item" id="zym_llm_sec_01">
+      <div class="zym_llm_item_head">
+        <span class="zym_llm_num">01</span>
+        <div>
+          <h2 class="zym_llm_item_title">AI 聊天 · 多轮对话</h2>
+          <p class="zym_llm_item_sub">硅基流动 · Qwen/Qwen2.5-7B-Instruct · 流式输出</p>
+        </div>
+      </div>
+      <p class="zym_llm_item_desc">
+        验证通用 AI 对话与 SSE 流式返回：提问「用一句话解释什么是 RESTful API」，
+        模型返回准确的一句话解释，页面逐字显示，接口 <code>POST /api/ai/chat/stream</code> 正常。
+      </p>
+      <a class="zym_llm_shot" href="./images/zym_llm_01.png" target="_blank" rel="noopener">
+        <img src="./images/zym_llm_01.png" alt="AI 聊天测试截图：回答什么是 RESTful API" loading="lazy">
+      </a>
+    </section>
+
+    <section class="zym_llm_item" id="zym_llm_sec_02">
+      <div class="zym_llm_item_head">
+        <span class="zym_llm_num">02</span>
+        <div>
+          <h2 class="zym_llm_item_title">知识库问答 · RAG 检索增强</h2>
+          <p class="zym_llm_item_sub">Qwen/Qwen2.5-7B-Instruct · 2 个文件 / 62 个文本块</p>
+        </div>
+      </div>
+      <p class="zym_llm_item_desc">
+        上传《LLM 应用设计-实验指导书.docx》《LLM 应用设计-项目报告(1).docx》后自动解析切块入库，
+        提问「实验指导书里写了什么」时先检索相关文本块再作答，回答按基本信息、实验目的等条目列出，
+        并标注引用来源文件。
+      </p>
+      <a class="zym_llm_shot" href="./images/zym_llm_02.png" target="_blank" rel="noopener">
+        <img src="./images/zym_llm_02.png" alt="知识库问答测试截图：回答实验指导书内容" loading="lazy">
+      </a>
+    </section>
+
+    <section class="zym_llm_item" id="zym_llm_sec_03">
+      <div class="zym_llm_item_head">
+        <span class="zym_llm_num">03</span>
+        <div>
+          <h2 class="zym_llm_item_title">图像识别 · 多模态描述</h2>
+          <p class="zym_llm_item_sub">硅基流动 · Qwen/Qwen3-VL-8B-Instruct · tokens 1121</p>
+        </div>
+      </div>
+      <p class="zym_llm_item_desc">
+        上传邮轮图片后，视觉模型输出两百余字中文描述，准确识别「爱达·魔都号」船体、黄昏天色、
+        城市天际线与甲板灯光，接口 <code>POST /api/vision/describe</code> 返回描述与 token 用量。
+      </p>
+      <a class="zym_llm_shot" href="./images/zym_llm_03.png" target="_blank" rel="noopener">
+        <img src="./images/zym_llm_03.png" alt="图像识别测试截图：邮轮图片描述结果" loading="lazy">
+      </a>
+    </section>
+
+    <section class="zym_llm_item" id="zym_llm_sec_04">
+      <div class="zym_llm_item_head">
+        <span class="zym_llm_num">04</span>
+        <div>
+          <h2 class="zym_llm_item_title">语音识别 · 录音转文字</h2>
+          <p class="zym_llm_item_sub">七牛云 · qwen-audio-3.0-asr-flash · 音频 3 秒</p>
+        </div>
+      </div>
+      <p class="zym_llm_item_desc">
+        通过麦克风录制 3 秒语音，调用 <code>POST /api/asr/transcribe</code> 后正确转写为「介绍一下你自己。」，
+        页面同时展示音频播放器、识别用时与复制按钮。
+      </p>
+      <a class="zym_llm_shot" href="./images/zym_llm_04.png" target="_blank" rel="noopener">
+        <img src="./images/zym_llm_04.png" alt="语音识别测试截图：录音转写为文字" loading="lazy">
+      </a>
+    </section>
+
+    <section class="zym_llm_item" id="zym_llm_sec_05">
+      <div class="zym_llm_item_head">
+        <span class="zym_llm_num">05</span>
+        <div>
+          <h2 class="zym_llm_item_title">在线客服 · 限定人设</h2>
+          <p class="zym_llm_item_sub">七牛云 · qiniu/conatus-free · 流式客服</p>
+        </div>
+      </div>
+      <p class="zym_llm_item_desc">
+        「中华美食街」客服人设只回答营业时间、招牌菜、配送范围三类问题。截图中提问「招牌菜有哪些？多少钱？」，
+        模型按门店知识准确列出五道招牌菜与价格，其他问题则引导顾客留言。
+      </p>
+      <a class="zym_llm_shot" href="./images/zym_llm_05.png" target="_blank" rel="noopener">
+        <img src="./images/zym_llm_05.png" alt="在线客服测试截图：回答招牌菜与价格" loading="lazy">
+      </a>
+    </section>
+
+    <section class="zym_llm_summary">
+      <h2 class="zym_llm_summary_title">测试结论</h2>
+      <ul class="zym_llm_summary_list">
+        <li><strong>对话与流式输出</strong>：SSE 逐字返回正常，前后端链路稳定。</li>
+        <li><strong>RAG 检索</strong>：docx 解析、文本切块、Top4 检索与来源标注均通过。</li>
+        <li><strong>多模态</strong>：图像描述与语音转写结果准确，token / 时长用量可查。</li>
+        <li><strong>人设约束</strong>：限定三类问题有效，超范围问题按规则引导留言。</li>
+      </ul>
+    </section>
+
+    <footer class="zym_llm_footer">
+      赵予萌 · 24002120219 · 高级网页设计 · 截图均为本地实际运行结果
+    </footer>
+  </main>
+</body>
+</html>

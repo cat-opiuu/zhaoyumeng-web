@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
+  说明：酷狗音乐知识库移动端问答页面，支持 doc/docx/ppt/pptx/pdf/txt 上传解析与基于 RAG 的流式问答
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>酷狗音乐知识库 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_bili_kb.css">
+</head>
+<body class="zym_kb_body">
+  <div class="zym_kb_phone">
+    <div class="zym_kb_app">
+      <header class="zym_kb_head">
+        <a class="zym_kb_back" href="./index.html" aria-label="返回首页">‹</a>
+        <div class="zym_kb_head_main">
+          <span class="zym_kb_avatar" aria-hidden="true">酷</span>
+          <div class="zym_kb_head_text">
+            <h1 class="zym_kb_title">酷狗音乐知识库</h1>
+            <p class="zym_kb_sub">
+              <span class="zym_kb_dot"></span>
+              专属客服 · RAG 检索 · 流式回答
+            </p>
+          </div>
+        </div>
+        <button type="button" class="zym_kb_menu_btn" id="zym_kb_menu">文件</button>
+      </header>
+
+      <main class="zym_kb_panel_qa">
+        <div class="zym_kb_messages" id="zym_kb_messages">
+          <div class="zym_kb_msg zym_kb_msg_bot">
+            <div class="zym_kb_bubble">
+              你好，我是酷狗音乐知识库客服。我会依据已上传的音乐资料回答会员权益、音质音效、歌单管理、K 歌与直播等问题。试试问「会员有哪些权益？」或「蝰蛇音效怎么用？」
+            </div>
+          </div>
+        </div>
+
+        <div class="zym_kb_quick" id="zym_kb_quick">
+          <button type="button" class="zym_kb_chip" data-zym-question="酷狗会员有哪些权益？">会员有哪些权益？</button>
+          <button type="button" class="zym_kb_chip" data-zym-question="蝰蛇音效怎么使用？">蝰蛇音效怎么用？</button>
+          <button type="button" class="zym_kb_chip" data-zym-question="歌单怎么创建和管理？">歌单怎么管理？</button>
+          <button type="button" class="zym_kb_chip" data-zym-question="听歌识曲怎么使用？">听歌识曲怎么用？</button>
+        </div>
+
+        <form class="zym_kb_form" id="zym_kb_form">
+          <textarea class="zym_kb_input" id="zym_kb_input" rows="1" maxlength="500" placeholder="输入酷狗音乐相关问题，Enter 发送"></textarea>
+          <button type="submit" class="zym_kb_send" id="zym_kb_send">提问</button>
+        </form>
+        <p class="zym_kb_tip" id="zym_kb_tip">回答仅依据酷狗音乐知识库内容生成，引用来源会标注在回答下方</p>
+      </main>
+
+      <div class="zym_kb_mask" id="zym_kb_mask"></div>
+
+      <aside class="zym_kb_drawer" id="zym_kb_drawer">
+        <div class="zym_kb_drawer_head">
+          <span class="zym_kb_drawer_title">知识库文件</span>
+          <span class="zym_kb_model" id="zym_kb_model">模型加载中...</span>
+          <button type="button" class="zym_kb_drawer_close" id="zym_kb_close" aria-label="关闭文件面板">×</button>
+        </div>
+
+        <section class="zym_kb_panel">
+          <div class="zym_kb_upload" id="zym_kb_upload">
+            <input type="file" id="zym_kb_file" accept=".txt,.md,.pdf,.docx,.pptx,.doc,.ppt" hidden>
+            <p class="zym_kb_upload_icon">＋</p>
+            <p class="zym_kb_upload_text">点击选择文件上传</p>
+            <p class="zym_kb_upload_tip">支持 doc / docx / ppt / pptx / pdf / txt / md，单个文件不超过 10MB</p>
+          </div>
+          <p class="zym_kb_status" id="zym_kb_upload_status"></p>
+          <div class="zym_kb_progress" id="zym_kb_progress" hidden>
+            <div class="zym_kb_progress_bar" id="zym_kb_progress_bar"></div>
+          </div>
+
+          <p class="zym_kb_count" id="zym_kb_count"></p>
+          <div class="zym_kb_files" id="zym_kb_files">
+            <p class="zym_kb_empty">正在加载知识库文件...</p>
+          </div>
+        </section>
+
+        <div class="zym_kb_drawer_foot">
+          <div class="zym_kb_api">
+            <a class="zym_kb_api_link" href="/api/kugou-kb/files" target="_blank" rel="noopener">GET /api/kugou-kb/files ↗</a>
+            <span class="zym_kb_api_link">POST /api/kugou-kb/upload</span>
+            <span class="zym_kb_api_link">POST /api/kugou-kb/ask</span>
+          </div>
+          <p class="zym_kb_footer">赵予萌 · 24002120219 · 高级网页设计</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_bili_kb.js"></script>
+</body>
+</html>

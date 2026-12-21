@@ -1,0 +1,265 @@
+/**
+ * 姓名：赵予萌 | 学号：24002120219 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接测试页样式
+ */
+
+:root {
+  --zym_bg: #060914;
+  --zym_text: #e8ecf8;
+  --zym_muted: #8b97b8;
+  --zym_c1: #4fd1ff;
+  --zym_c2: #9b8cff;
+  --zym_c3: #ff7ac6;
+  --zym_ok: #3ddc97;
+  --zym_err: #ff6b81;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.zym_db_body {
+  min-height: 100vh;
+  background:
+    radial-gradient(820px 560px at 15% 10%, rgba(79, 209, 255, 0.16), transparent 62%),
+    radial-gradient(760px 560px at 86% 20%, rgba(155, 140, 255, 0.18), transparent 62%),
+    radial-gradient(700px 520px at 50% 110%, rgba(255, 122, 198, 0.12), transparent 60%),
+    var(--zym_bg);
+  color: var(--zym_text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_db_wrap {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+}
+
+.zym_db_back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zym_db_back:hover {
+  color: var(--zym_c1);
+}
+
+.zym_db_card {
+  position: relative;
+  padding: 36px 30px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(18, 26, 48, 0.62);
+  box-shadow: 0 24px 60px rgba(4, 8, 20, 0.6);
+  backdrop-filter: blur(14px);
+  animation: zym_db_rise 0.5s ease both;
+}
+
+.zym_db_card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--zym_c1), var(--zym_c2), transparent);
+  opacity: 0.6;
+}
+
+.zym_db_badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(79, 209, 255, 0.08);
+  color: var(--zym_c1);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.zym_db_title {
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: linear-gradient(100deg, var(--zym_c1), var(--zym_c2) 50%, var(--zym_c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zym_db_sub {
+  margin-top: 10px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.zym_db_form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zym_db_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zym_db_label {
+  color: #b9c4dd;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.zym_db_input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(8, 13, 26, 0.7);
+  color: var(--zym_text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zym_db_input::placeholder {
+  color: #58637f;
+}
+
+.zym_db_input:focus {
+  border-color: rgba(79, 209, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(79, 209, 255, 0.14);
+}
+
+.zym_db_submit {
+  margin-top: 6px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--zym_c1), var(--zym_c2) 55%, var(--zym_c3));
+  color: #080d1a;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.zym_db_submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 209, 255, 0.25);
+}
+
+.zym_db_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.zym_db_status {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--zym_muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.zym_db_status_success {
+  border-color: rgba(61, 220, 151, 0.45);
+  background: rgba(61, 220, 151, 0.1);
+  color: var(--zym_ok);
+}
+
+.zym_db_status_error {
+  border-color: rgba(255, 107, 129, 0.45);
+  background: rgba(255, 107, 129, 0.1);
+  color: var(--zym_err);
+}
+
+.zym_db_status_loading {
+  border-color: rgba(155, 140, 255, 0.45);
+  background: rgba(155, 140, 255, 0.1);
+  color: var(--zym_c2);
+}
+
+.zym_db_result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.zym_db_result[hidden] {
+  display: none;
+}
+
+.zym_db_result_item {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(8, 13, 26, 0.55);
+}
+
+.zym_db_result_item dt {
+  color: var(--zym_muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.zym_db_result_item dd {
+  margin-top: 6px;
+  color: var(--zym_text);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.zym_db_footer {
+  margin-top: 26px;
+  color: #58637f;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+@keyframes zym_db_rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .zym_db_card {
+    padding: 28px 20px 24px;
+  }
+
+  .zym_db_result {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zym_db_card {
+    animation: none;
+  }
+}

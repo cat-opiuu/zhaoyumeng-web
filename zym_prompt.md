@@ -230,3 +230,22 @@
 模型：GLM-5.3-Flash
 提示词：把 219赵予萌/webprojectzhaoyumeng/高级首页设计.html 上传到 GitHub 仓库（zhaoyumeng-web，master 分支）
 
+
+---
+时间：2026-12-21 17:38:57
+模型：GLM-5.3-Flash
+提示词：选方案A，按这个方案修改。把 D:\LLM-project 前端 12 个页面复制进仓库（zym-llm-project），加统一演示模式脚本：接口不通时自动用预录模拟数据，老师无需启动后端即可完整浏览互动；高级首页设计.html 卡片14改为指向仓库内入口页。
+
+## 2026-12-21 17:39:52
+
+- 模型：GLM-5.3-Flash
+- 提示词内容：
+
+> 这是一个纯编码+测试任务，工作目录 d:\cat-css。目标：把 D:\LLM-project 的前端 12 个页面复制进 d:\cat-css\zym-llm-project\，并加统一的「演示模式」降级脚本，使这些页面在没有后端（纯静态托管，如 GitHub Pages）时也能完整浏览、点击、看到预录的模拟内容。全程用中文注释。包括：复制 frontend 全部文件；新建 js/zym_demo_mode.js 拦截 fetch（/api/ 失败时返回模拟响应，聊天流式接口模拟 ReadableStream）；12 个 HTML head 插入脚本；3004 端口逐页测试；修改高级首页设计.html 卡片14 指向 ../../zym-llm-project/index.html。不改 D:\LLM-project 原文件，不执行 git 命令。
+
+---
+时间：2026-12-21 17:57:17
+模型：GLM-5.3-Flash
+提示词：
+
+> 你在 Windows（PowerShell 5 环境）。学生赵予萌要把 D:\LLM-project（Node/Express + MySQL 的 AI 实践项目，端口 8219）的 12 个前端页面放进静态仓库 cat-css，并实现「演示模式」：老师的电脑上没有后端时，接口请求自动降级为预录模拟数据，页面仍可完整浏览互动。这是纯静态仓库（线上 GitHub Pages）。按顺序完成：1.复制 frontend 到 zym-llm-project；2.研读接口与响应结构；3.编写统一演示模式脚本 zym_demo_mode.js（fetch 包装 + 按路径匹配 canned 数据 + 流式接口 ReadableStream 模拟 + 演示模式徽标）；4.各 HTML 引入脚本；5.自检（node --check、3004 服务 curl 验证）；6.修改高级首页设计.html 卡片14 与 links-list 入口。禁止事项：不执行 git 命令、不动 db/node_modules、不创建 README、不修改 D:\LLM-project。

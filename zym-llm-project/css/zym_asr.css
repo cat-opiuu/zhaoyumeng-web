@@ -1,0 +1,366 @@
+/**
+ * 姓名：赵予萌 | 学号：24002120219 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：语音识别页面样式
+ */
+
+:root {
+  --zym_bg: #060914;
+  --zym_text: #e8ecf8;
+  --zym_muted: #8b97b8;
+  --zym_c1: #4fd1ff;
+  --zym_c2: #9b8cff;
+  --zym_err: #ff6b81;
+  --zym_ok: #3ddc97;
+  --zym_panel: rgba(18, 26, 48, 0.62);
+  --zym_line: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.zym_asr_body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 8% 4%, rgba(79, 209, 255, 0.14), transparent 62%),
+    radial-gradient(900px 620px at 92% 8%, rgba(155, 140, 255, 0.16), transparent 62%),
+    var(--zym_bg);
+  color: var(--zym_text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_asr_wrap {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 40px 24px 28px;
+}
+
+.zym_asr_back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zym_asr_back:hover {
+  color: var(--zym_c1);
+}
+
+.zym_asr_head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--zym_line);
+}
+
+.zym_asr_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--zym_c1), var(--zym_c2));
+  color: #071019;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.zym_asr_title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.zym_asr_sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--zym_muted);
+  font-size: 13px;
+}
+
+.zym_asr_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--zym_ok);
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.14);
+}
+
+.zym_asr_model {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  border-radius: 999px;
+  color: var(--zym_c1);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.zym_asr_api {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+  font-size: 12px;
+}
+
+.zym_asr_api_label {
+  color: var(--zym_muted);
+}
+
+.zym_asr_api_link {
+  padding: 5px 10px;
+  border: 1px solid rgba(79, 209, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(79, 209, 255, 0.08);
+  color: #bdeaff;
+  font-family: Consolas, "Courier New", monospace;
+  text-decoration: none;
+}
+
+a.zym_asr_api_link:hover {
+  border-color: var(--zym_c1);
+}
+
+.zym_asr_layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.zym_asr_panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  padding: 20px;
+  border: 1px solid var(--zym_line);
+  border-radius: 18px;
+  background: var(--zym_panel);
+  backdrop-filter: blur(10px);
+}
+
+.zym_asr_panel_title {
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.zym_asr_drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 14px;
+  border: 1.5px dashed rgba(79, 209, 255, 0.4);
+  border-radius: 14px;
+  background: rgba(79, 209, 255, 0.05);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.zym_asr_drop:hover,
+.zym_asr_drop.zym_asr_drag {
+  border-color: var(--zym_c1);
+  background: rgba(79, 209, 255, 0.12);
+}
+
+.zym_asr_empty {
+  text-align: center;
+}
+
+.zym_asr_icon {
+  color: var(--zym_c1);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.zym_asr_drop_text {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.zym_asr_drop_tip {
+  margin-top: 8px;
+  color: var(--zym_muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.zym_asr_fileinfo {
+  min-height: 20px;
+  margin-top: 10px;
+  color: var(--zym_muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.zym_asr_record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.zym_asr_btn_record {
+  flex: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.zym_asr_btn_record.zym_asr_recording {
+  background: linear-gradient(135deg, #ff6b81, #ff9d6b);
+  animation: zym_asr_pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes zym_asr_pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.zym_asr_timer {
+  color: var(--zym_c1);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+}
+
+.zym_asr_record_tip {
+  color: var(--zym_muted);
+  font-size: 12px;
+}
+
+.zym_asr_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.zym_asr_btn {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--zym_c1), var(--zym_c2));
+  color: #061021;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.zym_asr_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zym_asr_btn_ghost {
+  flex: none;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--zym_muted);
+}
+
+.zym_asr_btn_ghost:not(:disabled):hover {
+  color: var(--zym_text);
+  border-color: rgba(79, 209, 255, 0.5);
+}
+
+.zym_asr_btn_copy {
+  flex: none;
+  align-self: flex-start;
+  height: 38px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  background: rgba(79, 209, 255, 0.1);
+  color: var(--zym_c1);
+  font-size: 13px;
+}
+
+.zym_asr_status {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.zym_asr_status_ok {
+  color: var(--zym_ok);
+}
+
+.zym_asr_status_err {
+  color: var(--zym_err);
+}
+
+.zym_asr_result {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(8, 12, 24, 0.5);
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.zym_asr_placeholder {
+  color: var(--zym_muted);
+  font-size: 14px;
+}
+
+.zym_asr_result_loading {
+  color: var(--zym_c1);
+  font-size: 14px;
+}
+
+.zym_asr_usage {
+  min-height: 18px;
+  margin-top: 10px;
+  color: var(--zym_muted);
+  font-size: 12px;
+}
+
+.zym_asr_footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--zym_line);
+  color: var(--zym_muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .zym_asr_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zym_asr_wrap {
+    padding: 26px 16px 22px;
+  }
+
+  .zym_asr_model {
+    display: none;
+  }
+
+  .zym_asr_panel {
+    min-height: 0;
+  }
+}

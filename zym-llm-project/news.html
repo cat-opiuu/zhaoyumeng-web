@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：科技新闻列表页，数据来自 MySQL 并通过 /api/news 接口获取
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_news.css">
+</head>
+<body class="zym_news_body">
+  <main class="zym_news_wrap">
+    <a class="zym_news_back" href="./index.html">← 返回首页</a>
+
+    <header class="zym_news_header">
+      <p class="zym_news_badge">MySQL · 数据驱动</p>
+      <h1 class="zym_news_title">科技新闻</h1>
+      <p class="zym_news_sub">新闻内容存储于数据库表 <code class="zym_news_code">zym_news</code>，由后端接口实时返回。</p>
+
+      <div class="zym_news_api">
+        <span class="zym_news_api_label">数据接口</span>
+        <a class="zym_news_api_link" href="/api/news" target="_blank" rel="noopener">GET /api/news ↗</a>
+        <span class="zym_news_api_count" id="zym_news_total">共 - 条</span>
+      </div>
+    </header>
+
+    <p class="zym_news_status" id="zym_news_status">正在加载新闻数据...</p>
+
+    <ol class="zym_news_list" id="zym_news_list"></ol>
+
+    <details class="zym_news_raw">
+      <summary>查看接口原始返回数据</summary>
+      <pre class="zym_news_pre" id="zym_news_pre">暂无数据</pre>
+    </details>
+
+    <footer class="zym_news_footer">赵予萌 · 24002120219 · 高级网页设计</footer>
+  </main>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_news.js"></script>
+</body>
+</html>

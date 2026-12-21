@@ -1,0 +1,291 @@
+/**
+ * 姓名：赵予萌 | 学号：24002120219 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：科技新闻列表页样式
+ */
+
+:root {
+  --zym_bg: #060914;
+  --zym_text: #e8ecf8;
+  --zym_muted: #8b97b8;
+  --zym_c1: #4fd1ff;
+  --zym_c2: #9b8cff;
+  --zym_c3: #ff7ac6;
+  --zym_ok: #3ddc97;
+  --zym_err: #ff6b81;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.zym_news_body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 10% 6%, rgba(79, 209, 255, 0.14), transparent 62%),
+    radial-gradient(820px 620px at 90% 16%, rgba(155, 140, 255, 0.16), transparent 62%),
+    radial-gradient(760px 560px at 50% 112%, rgba(255, 122, 198, 0.1), transparent 60%),
+    var(--zym_bg);
+  color: var(--zym_text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_news_wrap {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+}
+
+.zym_news_back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zym_news_back:hover {
+  color: var(--zym_c1);
+}
+
+.zym_news_header {
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zym_news_badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(79, 209, 255, 0.08);
+  color: var(--zym_c1);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.zym_news_title {
+  margin-top: 16px;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: linear-gradient(100deg, var(--zym_c1), var(--zym_c2) 50%, var(--zym_c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zym_news_sub {
+  margin-top: 10px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.zym_news_code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(155, 140, 255, 0.14);
+  color: var(--zym_c2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.zym_news_api {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.zym_news_api_label {
+  color: var(--zym_muted);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.zym_news_api_link {
+  padding: 4px 10px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(79, 209, 255, 0.08);
+  color: var(--zym_c1);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zym_news_api_link:hover {
+  background: rgba(79, 209, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(79, 209, 255, 0.12);
+}
+
+.zym_news_api_count {
+  margin-left: auto;
+  color: var(--zym_muted);
+  font-size: 13px;
+}
+
+.zym_news_status {
+  margin-top: 26px;
+  color: var(--zym_muted);
+  font-size: 14px;
+}
+
+.zym_news_status_error {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 107, 129, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 107, 129, 0.1);
+  color: var(--zym_err);
+}
+
+.zym_news_list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.zym_news_item {
+  display: flex;
+  gap: 18px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(18, 26, 48, 0.55);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: zym_news_rise 0.4s ease both;
+}
+
+.zym_news_item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 209, 255, 0.4);
+  box-shadow: 0 16px 36px rgba(4, 8, 20, 0.55);
+}
+
+.zym_news_cover {
+  flex: 0 0 auto;
+  width: 132px;
+  height: 82px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  object-fit: cover;
+}
+
+.zym_news_body_box {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.zym_news_item_title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f2f5ff;
+}
+
+.zym_news_item_summary {
+  margin-top: 8px;
+  color: var(--zym_muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.zym_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  color: #66718f;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.zym_news_raw {
+  margin-top: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(8, 13, 26, 0.55);
+}
+
+.zym_news_raw summary {
+  padding: 14px 18px;
+  color: var(--zym_muted);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.zym_news_raw summary:hover {
+  color: var(--zym_c1);
+}
+
+.zym_news_pre {
+  max-height: 320px;
+  margin: 0 18px 18px;
+  padding: 14px;
+  overflow: auto;
+  border-radius: 10px;
+  background: rgba(3, 6, 14, 0.8);
+  color: #9fb0d8;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.zym_news_footer {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #58637f;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+@keyframes zym_news_rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .zym_news_item {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .zym_news_cover {
+    width: 92px;
+    height: 62px;
+  }
+
+  .zym_news_api_count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zym_news_item {
+    animation: none;
+  }
+}

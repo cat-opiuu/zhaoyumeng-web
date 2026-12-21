@@ -1,0 +1,17 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="zym_g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd1ff"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#0b1020"/>
+  <rect width="640" height="360" fill="url(#zym_g)" opacity="0.82"/>
+  <circle cx="520" cy="80" r="130" fill="#ffffff" opacity="0.10"/>
+  <circle cx="110" cy="300" r="100" fill="#000000" opacity="0.14"/>
+  <circle cx="330" cy="210" r="170" fill="#ffffff" opacity="0.06"/>
+  <text x="48" y="96" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" fill="#ffffff" opacity="0.75">TECH NEWS / 01</text>
+  <text x="46" y="292" font-family="Microsoft YaHei, sans-serif" font-size="46" font-weight="bold" fill="#ffffff" opacity="0.94">人工智能</text>
+  <text x="48" y="326" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14" fill="#ffffff" opacity="0.6">ZY Media · 高级网页设计</text>
+</svg>

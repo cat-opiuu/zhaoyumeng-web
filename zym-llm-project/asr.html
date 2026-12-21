@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：语音识别页面，支持上传音频或浏览器录音，调用七牛云 ASR 模型输出文字
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_asr.css">
+</head>
+<body class="zym_asr_body">
+  <main class="zym_asr_wrap">
+    <a class="zym_asr_back" href="./index.html">← 返回首页</a>
+
+    <header class="zym_asr_head">
+      <div class="zym_asr_avatar">声</div>
+      <div>
+        <h1 class="zym_asr_title">语音识别</h1>
+        <p class="zym_asr_sub"><span class="zym_asr_dot"></span>上传音频或直接录音，自动转写为文字</p>
+      </div>
+      <span class="zym_asr_model" id="zym_asr_model">模型加载中...</span>
+    </header>
+
+    <div class="zym_asr_api">
+      <span class="zym_asr_api_label">接口</span>
+      <a class="zym_asr_api_link" href="/api/asr/info" target="_blank" rel="noopener">GET /api/asr/info ↗</a>
+      <span class="zym_asr_api_link">POST /api/asr/transcribe</span>
+    </div>
+
+    <div class="zym_asr_layout">
+      <section class="zym_asr_panel">
+        <h2 class="zym_asr_panel_title">输入语音</h2>
+
+        <div class="zym_asr_drop" id="zym_asr_drop">
+          <input type="file" id="zym_asr_file" accept=".wav,.mp3,.m4a,.aac,.webm,.ogg,.flac,audio/*" hidden>
+          <div class="zym_asr_empty">
+            <p class="zym_asr_icon">＋</p>
+            <p class="zym_asr_drop_text">点击或拖拽音频文件到此处</p>
+            <p class="zym_asr_drop_tip">支持 wav / mp3 / m4a / aac / webm / ogg / flac，不超过 10MB</p>
+          </div>
+        </div>
+        <p class="zym_asr_fileinfo" id="zym_asr_fileinfo">尚未选择音频</p>
+
+        <div class="zym_asr_record">
+          <button type="button" class="zym_asr_btn zym_asr_btn_record" id="zym_asr_record">开始录音</button>
+          <span class="zym_asr_timer" id="zym_asr_timer">00:00</span>
+          <span class="zym_asr_record_tip" id="zym_asr_record_tip">也可以直接用麦克风录制</span>
+        </div>
+
+        <div class="zym_asr_actions">
+          <button type="button" class="zym_asr_btn" id="zym_asr_btn" disabled>开始识别</button>
+          <button type="button" class="zym_asr_btn zym_asr_btn_ghost" id="zym_asr_reset" disabled>清除</button>
+        </div>
+        <p class="zym_asr_status" id="zym_asr_status"></p>
+      </section>
+
+      <section class="zym_asr_panel zym_asr_panel_result">
+        <h2 class="zym_asr_panel_title">识别结果</h2>
+        <div class="zym_asr_result" id="zym_asr_result">
+          <p class="zym_asr_placeholder">上传或录制语音后点击「开始识别」，这里会显示转写文字。</p>
+        </div>
+        <p class="zym_asr_usage" id="zym_asr_usage"></p>
+        <button type="button" class="zym_asr_btn zym_asr_btn_copy" id="zym_asr_copy" disabled>复制文字</button>
+      </section>
+    </div>
+
+    <footer class="zym_asr_footer">赵予萌 · 24002120219 · 高级网页设计</footer>
+  </main>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_asr.js"></script>
+</body>
+</html>

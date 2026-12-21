@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：图文列表页，图片与文字数据来自 MySQL 表 zym_gallery，通过 /api/gallery 获取
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_gallery.css">
+</head>
+<body class="zym_gallery_body">
+  <main class="zym_gallery_wrap">
+    <a class="zym_gallery_back" href="./index.html">← 返回首页</a>
+
+    <header class="zym_gallery_header">
+      <p class="zym_gallery_badge">MySQL · 图文数据</p>
+      <h1 class="zym_gallery_title">图文列表</h1>
+      <p class="zym_gallery_sub">图片与文字存储于数据库表 <code class="zym_gallery_code">zym_gallery</code>，由后端接口返回。</p>
+
+      <div class="zym_gallery_api">
+        <span class="zym_gallery_api_label">数据接口</span>
+        <a class="zym_gallery_api_link" href="/api/gallery" target="_blank" rel="noopener">GET /api/gallery ↗</a>
+        <span class="zym_gallery_api_count" id="zym_gallery_total">共 - 条</span>
+      </div>
+    </header>
+
+    <p class="zym_gallery_status" id="zym_gallery_status">正在加载图文数据...</p>
+
+    <ul class="zym_gallery_grid" id="zym_gallery_grid"></ul>
+
+    <footer class="zym_gallery_footer">赵予萌 · 24002120219 · 高级网页设计</footer>
+  </main>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵予萌 | 学号：24002120219 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：MySQL 数据库连接测试页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 · 高级网页设计</title>
+  <link rel="stylesheet" href="./css/zym_database.css">
+</head>
+<body class="zym_db_body">
+  <main class="zym_db_wrap">
+    <a class="zym_db_back" href="./index.html">← 返回首页</a>
+
+    <section class="zym_db_card">
+      <p class="zym_db_badge">MySQL · 连通性测试</p>
+      <h1 class="zym_db_title">连接数据库</h1>
+      <p class="zym_db_sub">输入 MySQL 用户名与密码，验证数据库服务是否可用。</p>
+
+      <form class="zym_db_form" id="zym_db_form" autocomplete="off">
+        <label class="zym_db_field" for="zym_db_user">
+          <span class="zym_db_label">用户名</span>
+          <input class="zym_db_input" id="zym_db_user" name="zym_user" type="text" value="root" spellcheck="false">
+        </label>
+
+        <label class="zym_db_field" for="zym_db_password">
+          <span class="zym_db_label">密码</span>
+          <input class="zym_db_input" id="zym_db_password" name="zym_password" type="password">
+        </label>
+
+        <button class="zym_db_submit" id="zym_db_submit" type="submit">连接数据库</button>
+      </form>
+
+      <p class="zym_db_status" id="zym_db_status">请输入用户名与密码后点击连接</p>
+
+      <dl class="zym_db_result" id="zym_db_result" hidden>
+        <div class="zym_db_result_item">
+          <dt>MySQL 版本</dt>
+          <dd id="zym_db_version">-</dd>
+        </div>
+        <div class="zym_db_result_item">
+          <dt>可见数据库</dt>
+          <dd id="zym_db_count">-</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="zym_db_footer">赵予萌 · 24002120219 · 高级网页设计</footer>
+  </main>
+
+  <script src="./js/zym_demo_mode.js"></script>
+  <script src="./js/zym_database.js"></script>
+</body>
+</html>
